@@ -3,7 +3,7 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $BranchesTable extends Branches with TableInfo<$BranchesTable, Branche> {
+class $BranchesTable extends Branches with TableInfo<$BranchesTable, Branch> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -110,7 +110,7 @@ class $BranchesTable extends Branches with TableInfo<$BranchesTable, Branche> {
   static const String $name = 'branches';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Branche> instance, {
+    Insertable<Branch> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -162,9 +162,9 @@ class $BranchesTable extends Branches with TableInfo<$BranchesTable, Branche> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Branche map(Map<String, dynamic> data, {String? tablePrefix}) {
+  Branch map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Branche(
+    return Branch(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -202,7 +202,7 @@ class $BranchesTable extends Branches with TableInfo<$BranchesTable, Branche> {
   }
 }
 
-class Branche extends DataClass implements Insertable<Branche> {
+class Branch extends DataClass implements Insertable<Branch> {
   final int id;
   final String name;
   final String? address;
@@ -210,7 +210,7 @@ class Branche extends DataClass implements Insertable<Branche> {
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
-  const Branche({
+  const Branch({
     required this.id,
     required this.name,
     this.address,
@@ -252,12 +252,12 @@ class Branche extends DataClass implements Insertable<Branche> {
     );
   }
 
-  factory Branche.fromJson(
+  factory Branch.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Branche(
+    return Branch(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       address: serializer.fromJson<String?>(json['address']),
@@ -281,7 +281,7 @@ class Branche extends DataClass implements Insertable<Branche> {
     };
   }
 
-  Branche copyWith({
+  Branch copyWith({
     int? id,
     String? name,
     Value<String?> address = const Value.absent(),
@@ -289,7 +289,7 @@ class Branche extends DataClass implements Insertable<Branche> {
     bool? isActive,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) => Branche(
+  }) => Branch(
     id: id ?? this.id,
     name: name ?? this.name,
     address: address.present ? address.value : this.address,
@@ -298,8 +298,8 @@ class Branche extends DataClass implements Insertable<Branche> {
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
-  Branche copyWithCompanion(BranchesCompanion data) {
-    return Branche(
+  Branch copyWithCompanion(BranchesCompanion data) {
+    return Branch(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       address: data.address.present ? data.address.value : this.address,
@@ -312,7 +312,7 @@ class Branche extends DataClass implements Insertable<Branche> {
 
   @override
   String toString() {
-    return (StringBuffer('Branche(')
+    return (StringBuffer('Branch(')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('address: $address, ')
@@ -330,7 +330,7 @@ class Branche extends DataClass implements Insertable<Branche> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Branche &&
+      (other is Branch &&
           other.id == this.id &&
           other.name == this.name &&
           other.address == this.address &&
@@ -340,7 +340,7 @@ class Branche extends DataClass implements Insertable<Branche> {
           other.updatedAt == this.updatedAt);
 }
 
-class BranchesCompanion extends UpdateCompanion<Branche> {
+class BranchesCompanion extends UpdateCompanion<Branch> {
   final Value<int> id;
   final Value<String> name;
   final Value<String?> address;
@@ -366,7 +366,7 @@ class BranchesCompanion extends UpdateCompanion<Branche> {
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   }) : name = Value(name);
-  static Insertable<Branche> custom({
+  static Insertable<Branch> custom({
     Expression<int>? id,
     Expression<String>? name,
     Expression<String>? address,
@@ -4884,7 +4884,7 @@ typedef $$BranchesTableUpdateCompanionBuilder =
     });
 
 final class $$BranchesTableReferences
-    extends BaseReferences<_$AppDatabase, $BranchesTable, Branche> {
+    extends BaseReferences<_$AppDatabase, $BranchesTable, Branch> {
   $$BranchesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$UsersTable, List<User>> _usersRefsTable(
@@ -5357,14 +5357,14 @@ class $$BranchesTableTableManager
         RootTableManager<
           _$AppDatabase,
           $BranchesTable,
-          Branche,
+          Branch,
           $$BranchesTableFilterComposer,
           $$BranchesTableOrderingComposer,
           $$BranchesTableAnnotationComposer,
           $$BranchesTableCreateCompanionBuilder,
           $$BranchesTableUpdateCompanionBuilder,
-          (Branche, $$BranchesTableReferences),
-          Branche,
+          (Branch, $$BranchesTableReferences),
+          Branch,
           PrefetchHooks Function({
             bool usersRefs,
             bool productsRefs,
@@ -5449,11 +5449,7 @@ class $$BranchesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (usersRefs)
-                        await $_getPrefetchedData<
-                          Branche,
-                          $BranchesTable,
-                          User
-                        >(
+                        await $_getPrefetchedData<Branch, $BranchesTable, User>(
                           currentTable: table,
                           referencedTable: $$BranchesTableReferences
                               ._usersRefsTable(db),
@@ -5471,7 +5467,7 @@ class $$BranchesTableTableManager
                         ),
                       if (productsRefs)
                         await $_getPrefetchedData<
-                          Branche,
+                          Branch,
                           $BranchesTable,
                           Product
                         >(
@@ -5492,7 +5488,7 @@ class $$BranchesTableTableManager
                         ),
                       if (expensesRefs)
                         await $_getPrefetchedData<
-                          Branche,
+                          Branch,
                           $BranchesTable,
                           Expense
                         >(
@@ -5513,7 +5509,7 @@ class $$BranchesTableTableManager
                         ),
                       if (transactionsRefs)
                         await $_getPrefetchedData<
-                          Branche,
+                          Branch,
                           $BranchesTable,
                           Transaction
                         >(
@@ -5534,7 +5530,7 @@ class $$BranchesTableTableManager
                         ),
                       if (dailyClosingsRefs)
                         await $_getPrefetchedData<
-                          Branche,
+                          Branch,
                           $BranchesTable,
                           DailyClosing
                         >(
@@ -5565,14 +5561,14 @@ typedef $$BranchesTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $BranchesTable,
-      Branche,
+      Branch,
       $$BranchesTableFilterComposer,
       $$BranchesTableOrderingComposer,
       $$BranchesTableAnnotationComposer,
       $$BranchesTableCreateCompanionBuilder,
       $$BranchesTableUpdateCompanionBuilder,
-      (Branche, $$BranchesTableReferences),
-      Branche,
+      (Branch, $$BranchesTableReferences),
+      Branch,
       PrefetchHooks Function({
         bool usersRefs,
         bool productsRefs,

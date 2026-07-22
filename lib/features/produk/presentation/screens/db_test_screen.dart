@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../data/database/app_database.dart';
-import '../../../../shared/providers/app_providers.dart';
+import '../../data/repositories/product_repository.dart';
 
 class DbTestScreen extends ConsumerStatefulWidget {
   const DbTestScreen({super.key});
@@ -28,14 +28,11 @@ class _DbTestScreenState extends ConsumerState<DbTestScreen> {
     final price = int.tryParse(_priceController.text.trim());
     if (name.isEmpty || price == null) return;
 
-    final db = ref.read(appDatabaseProvider);
-    await db.insertProduct(
-      ProductsCompanion.insert(
-        branchId: 1,
-        name: name,
-        price: price,
-      ),
-    );
+    await ref.read(productRepositoryProvider).insert(
+          branchId: 1,
+          name: name,
+          price: price,
+        );
 
     _nameController.clear();
     _priceController.clear();
@@ -43,7 +40,7 @@ class _DbTestScreenState extends ConsumerState<DbTestScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final db = ref.watch(appDatabaseProvider);
+    final productRepository = ref.watch(productRepositoryProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('DB Test')),
@@ -69,7 +66,7 @@ class _DbTestScreenState extends ConsumerState<DbTestScreen> {
             const SizedBox(height: 16),
             Expanded(
               child: StreamBuilder<List<Product>>(
-                stream: db.watchAllProducts(),
+                stream: productRepository.watchAll(),
                 builder: (context, snapshot) {
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());
@@ -87,7 +84,9 @@ class _DbTestScreenState extends ConsumerState<DbTestScreen> {
                         subtitle: Text(formatRupiah(product.price)),
                         trailing: IconButton(
                           icon: const Icon(Icons.delete),
-                          onPressed: () => db.deleteProduct(product.id),
+                          onPressed: () => ref
+                              .read(productRepositoryProvider)
+                              .softDelete(product.id),
                         ),
                       );
                     },

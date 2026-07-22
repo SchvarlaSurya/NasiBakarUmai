@@ -73,18 +73,6 @@ class AppDatabase extends _$AppDatabase {
       );
     }
   }
-
-  Stream<List<Product>> watchAllProducts() {
-    return (select(products)..where((p) => p.isActive.equals(true))).watch();
-  }
-
-  Future<int> insertProduct(ProductsCompanion product) {
-    return into(products).insert(product);
-  }
-
-  Future<int> deleteProduct(int id) {
-    return (delete(products)..where((p) => p.id.equals(id))).go();
-  }
 }
 
 LazyDatabase _openConnection() {
